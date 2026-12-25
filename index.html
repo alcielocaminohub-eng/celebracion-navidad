@@ -1,1078 +1,294 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#12372a">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Celebración de Navidad</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-
-  <style>
-    :root {
-      --verde: #12372a;
-      --verde2: #1d5140;
-      --oro: #d8b56d;
-      --crema: #fbf8f1;
-      --texto: #26332d;
-      --suave: #6c756f;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--texto);
-      background:
-        radial-gradient(circle at 10% 10%, rgba(216,181,109,.16), transparent 28%),
-        radial-gradient(circle at 90% 20%, rgba(255,255,255,.08), transparent 25%),
-        linear-gradient(145deg, #0d2a21, #1d5140);
-      background-attachment: fixed;
-    }
-
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .hidden { display: none !important; }
-
-    /* Acceso */
-    .login-wrap {
-      min-height: 100svh;
-      padding: 28px 18px;
-      display: grid;
-      place-items: center;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 430px;
-      padding: 36px 28px 28px;
-      text-align: center;
-      border: 1px solid rgba(216,181,109,.45);
-      border-radius: 28px;
-      background: rgba(251,248,241,.98);
-      box-shadow: 0 24px 70px rgba(0,0,0,.28);
-    }
-
-    .snow {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: var(--verde);
-      font-size: 31px;
-      background: #edf1e9;
-      border: 1px solid #e2d2ad;
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: #7b6336;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--verde);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(32px, 9vw, 44px);
-      line-height: 1.02;
-      font-weight: 500;
-    }
-
-    h1 span { color: #9a7538; }
-
-    .subtitle {
-      margin: 18px auto 24px;
-      max-width: 320px;
-      color: var(--suave);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .form-group {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      margin: 0 0 7px 3px;
-      color: var(--verde);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 15px 16px;
-      font-size: 16px;
-      border: 1px solid #d8ddd7;
-      border-radius: 14px;
-      outline: none;
-      background: white;
-    }
-
-    .form-group input:focus {
-      border-color: var(--verde2);
-      box-shadow: 0 0 0 4px rgba(29,81,64,.12);
-    }
-
-    .main-button {
-      width: 100%;
-      min-height: 52px;
-      padding: 14px 18px;
-      border: 0;
-      border-radius: 15px;
-      color: white;
-      background: var(--verde);
-      font-weight: 750;
-      box-shadow: 0 8px 20px rgba(18,55,42,.2);
-    }
-
-    .main-button:disabled {
-      opacity: .65;
-      cursor: wait;
-    }
-
-    .text-button {
-      margin-top: 18px;
-      padding: 5px 8px;
-      border: 0;
-      color: #68746d;
-      background: transparent;
-      font-size: 13px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .login-message {
-      min-height: 20px;
-      margin: 12px 0 0;
-      color: #a32d2d;
-      font-size: 13px;
-    }
-
-    .privacy-note {
-      margin: 20px 0 0;
-      padding-top: 18px;
-      border-top: 1px solid #e7e4dc;
-      color: #8a918d;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    /* Galería */
-    .app {
-      width: 100%;
-      max-width: 1180px;
-      min-height: 100vh;
-      margin: auto;
-      padding-bottom: 55px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      padding: 18px max(18px, calc((100vw - 1100px) / 2));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: white;
-      background: rgba(13,42,33,.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(216,181,109,.2);
-    }
-
-    .brand {
-      min-width: 0;
-      font-family: Georgia, serif;
-      font-size: clamp(18px, 5vw, 25px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand small {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--oro);
-      font-family: system-ui, sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .top-button {
-      min-height: 38px;
-      padding: 8px 12px;
-      border: 1px solid rgba(255,255,255,.23);
-      border-radius: 12px;
-      color: white;
-      background: rgba(255,255,255,.09);
-      font-size: 13px;
-    }
-
-    .live {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #dce8e1;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .live::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #76d69b;
-      box-shadow: 0 0 0 4px rgba(118,214,155,.12);
-    }
-
-    .content {
-      width: 100%;
-      max-width: 1100px;
-      margin: auto;
-      padding: 25px 16px;
-      border-radius: 0 0 28px 28px;
-    }
-
-    .welcome {
-      margin-bottom: 20px;
-      padding: 23px 22px;
-      color: white;
-      border: 1px solid rgba(216,181,109,.35);
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(18,55,42,.96), rgba(37,91,70,.92));
-      box-shadow: 0 14px 35px rgba(0,0,0,.17);
-    }
-
-    .welcome h2 {
-      margin: 0 0 7px;
-      font-family: Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(24px, 7vw, 36px);
-    }
-
-    .welcome p {
-      margin: 0;
-      color: #d5e4dc;
-      font-size: 14px;
-    }
-
-    .admin-box {
-      margin-bottom: 22px;
-      padding: 18px;
-      border-radius: 21px;
-      background: var(--crema);
-      box-shadow: 0 10px 28px rgba(0,0,0,.13);
-    }
-
-    .admin-box p {
-      margin: 0 0 13px;
-      color: #58645d;
-      font-size: 13px;
-    }
-
-    .admin-buttons {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .file-label {
-      min-height: 50px;
-      padding: 13px 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      font-weight: 750;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .file-label.primary {
-      color: white;
-      background: var(--verde);
-    }
-
-    .file-label.secondary {
-      color: var(--verde);
-      background: #e8eee9;
-    }
-
-    .file-input { display: none; }
-
-    .gallery-heading {
-      margin: 20px 2px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: white;
-    }
-
-    .gallery-heading h3 {
-      margin: 0;
-      font-family: Georgia, serif;
-      font-size: 25px;
-      font-weight: 500;
-    }
-
-    #photoCount {
-      color: #dce8e1;
-      font-size: 13px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .photo-card {
-      overflow: hidden;
-      border: 4px solid var(--crema);
-      border-radius: 19px;
-      background: var(--crema);
-      box-shadow: 0 10px 25px rgba(0,0,0,.2);
-      animation: appear .35s ease both;
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .photo-open {
-      width: 100%;
-      padding: 0;
-      display: block;
-      border: 0;
-      background: #dce5df;
-      aspect-ratio: 1 / 1;
-    }
-
-    .photo-open img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .photo-footer {
-      padding: 10px 9px 11px;
-    }
-
-    .photo-date {
-      margin: 0;
-      color: #707a74;
-      font-size: 10px;
-      line-height: 1.35;
-    }
-
-    .delete-button {
-      margin-top: 8px;
-      padding: 0;
-      border: 0;
-      color: #a23d3d;
-      background: transparent;
-      font-size: 11px;
-      text-decoration: underline;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      padding: 45px 22px;
-      border: 1px dashed rgba(255,255,255,.35);
-      border-radius: 22px;
-      color: #e4eee8;
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    .empty strong {
-      display: block;
-      margin-bottom: 5px;
-      color: white;
-      font-family: Georgia, serif;
-      font-size: 23px;
-      font-weight: 500;
-    }
-
-    /* Visor */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      padding: 16px;
-      display: grid;
-      place-items: center;
-      background: rgba(2,12,8,.93);
-    }
-
-    .lightbox-inner {
-      position: relative;
-      width: min(100%, 950px);
-      text-align: center;
-    }
-
-    #fullPhoto {
-      max-width: 100%;
-      max-height: 80vh;
-      border-radius: 14px;
-      background: #17251f;
-      box-shadow: 0 20px 60px rgba(0,0,0,.5);
-    }
-
-    #fullDate {
-      margin: 12px 0 0;
-      color: #dce8e1;
-      font-size: 13px;
-    }
-
-    .close-button {
-      position: absolute;
-      top: -12px;
-      right: -2px;
-      z-index: 2;
-      width: 42px;
-      height: 42px;
-      border: 0;
-      border-radius: 50%;
-      color: var(--verde);
-      background: white;
-      font-size: 27px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.3);
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      z-index: 40;
-      width: max-content;
-      max-width: calc(100% - 30px);
-      padding: 13px 18px;
-      border-radius: 14px;
-      color: white;
-      background: #132e25;
-      box-shadow: 0 10px 30px rgba(0,0,0,.3);
-      font-size: 13px;
-      text-align: center;
-      transform: translateX(-50%);
-    }
-
-    @media (min-width: 650px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-      .admin-buttons { grid-template-columns: 1.4fr 1fr; }
-      .content { padding: 32px 25px; }
-      .photo-date { font-size: 12px; }
-    }
-
-    @media (min-width: 1000px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a81d32">
+<title>Nuestra Navidad 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#234035;background:linear-gradient(160deg,#fffaf0,#fdeee8 55%,#eef7ee)}
+h1,h2{font-family:Georgia,serif;margin:8px 0}
+h1{font-size:clamp(34px,10vw,56px);color:#a81d32}
+button,input,.btn{font:inherit;border-radius:30px;padding:12px 18px}
+input{width:100%;border:2px solid #e4c678;background:#fff;text-align:center;margin:8px 0}
+button,.btn{border:0;cursor:pointer;background:#a81d32;color:#fff;font-weight:700;box-shadow:0 5px 14px #a81d3240}
+.soft{background:#fff;color:#1d5c43;border:1px solid #e4c678}
+.hidden{display:none!important}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #1d5c43}
+.lights i{width:11px;height:16px;border-radius:50%;background:#e23b4e;box-shadow:0 0 12px currentColor;color:#e23b4e;animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n+2){background:#f2b824;color:#f2b824;animation-delay:.4s}
+.lights i:nth-child(3n){background:#239b68;color:#239b68;animation-delay:.8s}
+@keyframes blink{to{opacity:.35;box-shadow:none}}
+.cover{max-width:430px;margin:auto;padding:40px 24px;text-align:center}
+.gift{font-size:90px;animation:bounce 1.8s infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(4deg)}}
+.cover form button{width:100%}
+.link{background:none;color:#1d5c43;box-shadow:none;text-decoration:underline;margin-top:12px}
+main{max-width:1000px;margin:auto;padding:16px 16px 40px;text-align:center}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.panel{background:#ffffffcc;border:2px dashed #e4c678;border-radius:22px;padding:14px;margin:16px 0}
+#hero{position:relative;background:#fff;padding:10px;border-radius:26px;box-shadow:0 15px 40px #7a4a2030;margin:18px 0}
+#hero img{width:100%;max-height:65vh;object-fit:contain;border-radius:18px;display:block;cursor:pointer}
+.badge{position:absolute;top:18px;right:18px;background:#f2b824;padding:6px 14px;border-radius:20px;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px;margin-top:22px}
+figure{margin:0;background:#fff;padding:8px 8px 12px;box-shadow:0 8px 20px #0002;transform:rotate(-2deg);transition:.25s}
+figure:nth-child(even){transform:rotate(2deg)}
+figure:hover{transform:scale(1.04)}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+figcaption{font-family:Georgia,serif;font-size:14px;overflow-wrap:anywhere}
+#viewer{position:fixed;inset:0;z-index:5;background:#14241cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;color:#fff;text-align:center}
+#big{max-width:100%;max-height:72vh;border:6px solid #fff;border-radius:10px;animation:zoom .7s}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}}
+#toast{position:fixed;bottom:18px;left:5%;right:5%;z-index:9;background:#1d5c43;color:#fff;padding:13px;border-radius:16px;text-align:center}
+.fall{position:fixed;top:-30px;pointer-events:none;z-index:8;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
 </head>
-
 <body>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <!-- Pantalla de acceso -->
-  <section id="loginView" class="login-wrap">
-    <div class="login-card">
-      <div class="snow">❄</div>
-      <p class="eyebrow">Álbum familiar privado</p>
-      <h1>Celebración<br><span>de Navidad</span></h1>
+<section id="cover" class="cover">
+  <div class="gift">🎁</div>
+  <h1>Nuestra Navidad</h1>
+  <p>Luz, alegría y recuerdos en familia · 2026</p>
+  <form id="form">
+    <input id="pass" type="password" placeholder="Clave familiar" required>
+    <button id="enter">Abrir el regalo ✨</button>
+  </form>
+  <button id="mode" class="link">Admin 🔒</button>
+  <p id="error" role="alert"></p>
+</section>
 
-      <p id="loginSubtitle" class="subtitle">
-        Este espacio es solamente para compartir nuestros recuerdos en familia.
-      </p>
-
-      <form id="loginForm">
-        <div class="form-group">
-          <label id="passwordLabel" for="password">Clave familiar</label>
-          <input
-            id="password"
-            type="password"
-            minlength="6"
-            autocomplete="current-password"
-            placeholder="Escribe tu clave"
-            required
-          >
-        </div>
-        <button id="loginButton" class="main-button" type="submit">
-          Entrar a ver las fotos
-        </button>
-      </form>
-
-      <p id="loginMessage" class="login-message" role="alert"></p>
-
-      <button id="switchMode" class="text-button" type="button">
-        Soy el fotógrafo / administrador
-      </button>
-
-      <p class="privacy-note">
-        Tus fotos no están publicadas directamente en Internet. Es necesario iniciar sesión para verlas.
-      </p>
-    </div>
-  </section>
-
-  <!-- Aplicación -->
-  <section id="appView" class="app hidden">
-    <header class="topbar">
-      <div class="brand">
-        <small>Nuestros recuerdos</small>
-        Celebración de Navidad
-      </div>
-
-      <div class="top-actions">
-        <span id="liveStatus" class="live">Conectando</span>
-        <button id="refreshButton" class="top-button" type="button" title="Actualizar">↻</button>
-        <button id="logoutButton" class="top-button" type="button">Salir</button>
-      </div>
-    </header>
-
-    <div class="content">
-      <div class="welcome">
-        <h2 id="welcomeTitle">Nuestros momentos juntos</h2>
-        <p id="welcomeText">Las nuevas fotos aparecerán aquí automáticamente.</p>
-      </div>
-
-      <div id="adminBox" class="admin-box hidden">
-        <p><strong>Modo fotógrafo activo.</strong> Las fotos se comprimen un poco para ahorrar espacio y se publican al terminar.</p>
-        <div class="admin-buttons">
-          <label class="file-label primary">
-            📸 Tomar foto
-            <input id="cameraInput" class="file-input" type="file" accept="image/*" capture="environment">
-          </label>
-          <label class="file-label secondary">
-            🖼 Elegir de mi galería
-            <input id="galleryInput" class="file-input" type="file" accept="image/*">
-          </label>
-        </div>
-      </div>
-
-      <div class="gallery-heading">
-        <h3>Galería</h3>
-        <span id="photoCount">0 fotos</span>
-      </div>
-
-      <main id="photoGrid" class="grid"></main>
-    </div>
-  </section>
-
-  <!-- Visor de foto completa -->
-  <div id="lightbox" class="lightbox hidden">
-    <div class="lightbox-inner">
-      <button id="closeLightbox" class="close-button" type="button" aria-label="Cerrar">×</button>
-      <img id="fullPhoto" alt="Foto de la celebración">
-      <p id="fullDate"></p>
+<main id="app" class="hidden">
+  <h1>🎄 Celebración de Navidad</h1>
+  <p>Cada foto, un pedacito de nuestra alegría ❤️</p>
+  <div class="bar">
+    <button id="music" class="soft">🎵 Música</button>
+    <button id="movie">▶ Ver como película</button>
+    <button id="refresh" class="soft">↻</button>
+    <button id="logout" class="soft">Salir</button>
+  </div>
+  <div id="admin" class="panel hidden">
+    <input id="note" maxlength="80" placeholder="Frase para la foto (opcional)">
+    <div class="bar">
+      <label class="btn">📸 Tomar foto<input class="hidden file" type="file" accept="image/*" capture="environment"></label>
+      <label class="btn soft">🖼 Elegir foto<input class="hidden file" type="file" accept="image/*"></label>
     </div>
   </div>
+  <p id="empty">🌟 Muy pronto aparecerán aquí nuestros recuerdos.</p>
+  <div id="hero" class="hidden"><span class="badge">✨ Lo último</span><img id="heroImg" alt="Última foto"><h2 id="heroNote"></h2></div>
+  <div id="grid"></div>
+</main>
 
-  <div id="toast" class="toast hidden"></div>
+<div id="viewer" class="hidden">
+  <img id="big" alt="Foto ampliada">
+  <h2 id="caption"></h2>
+  <div class="bar">
+    <button id="prev" class="soft">‹</button>
+    <button id="download">⬇ Descargar</button>
+    <button id="remove" class="soft hidden">🗑 Eliminar</button>
+    <button id="next" class="soft">›</button>
+    <button id="close" class="soft">✕</button>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
 
-  <script>
-    const SUPABASE_URL = "https://dpbuynnwardglvctigfq.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_FeIABxTTvMM55q4GVcD7yQ_WMsTGkMS";
+<script>
+const db = supabase.createClient(
+  "https://dpbuynnwardglvctigfq.supabase.co",
+  "sb_publishable_FeIABxTTvMM55q4GVcD7yQ_WMsTGkMS");
+const $ = id => document.getElementById(id);
+const FAMILY = "familia@evento.com", ADMIN = "admin@evento.com";
+let adminMode = false, isAdmin = false, logged = false;
+let photos = [], index = 0, channel, movie, toastTimer;
 
-    const BUCKET = "galeria";
-    const EMAIL_FAMILIA = "familia@evento.com";
-    const EMAIL_ADMIN = "admin@evento.com";
+function toast(text){
+  $("toast").textContent = text;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 4000);
+}
+function confetti(){
+  for(let i=0;i<45;i++){
+    const s = document.createElement("span");
+    s.className = "fall";
+    s.textContent = ["✨","❄️","⭐","🎊","❤️"][i%5];
+    s.style.left = Math.random()*95+"vw";
+    s.style.animationDuration = 2+Math.random()*4+"s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 6500);
+  }
+}
 
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const $ = (id) => document.getElementById(id);
-
-    let sessionActual = null;
-    let esAdmin = false;
-    let modoLogin = "familia";
-    let canal = null;
-    let temporizadorRealtime = null;
-    let temporizadorToast = null;
-    let numeroCarga = 0;
-    let subiendo = false;
-    const urls = new Map();
-
-    function fechaBonita(fecha) {
-      try {
-        return new Intl.DateTimeFormat("es", {
-          dateStyle: "medium",
-          timeStyle: "short"
-        }).format(new Date(fecha));
-      } catch {
-        return "";
-      }
+/* Música: Jingle Bells (melodía tradicional) generada por el navegador */
+let audio, musicTimer;
+const C=523, D=587, E=659, F=698, G=784;
+const song = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],
+  [F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+function playSong(){
+  let t = audio.currentTime + .1;
+  for(const [freq,beats] of song){
+    for(const [mult,vol] of [[1,.09],[2,.025]]){
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq*mult;
+      g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(.001,t+beats*.3);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t+beats*.3);
     }
-
-    function mostrarToast(texto) {
-      clearTimeout(temporizadorToast);
-      $("toast").textContent = texto;
-      $("toast").classList.remove("hidden");
-      temporizadorToast = setTimeout(() => {
-        $("toast").classList.add("hidden");
-      }, 4200);
-    }
-
-    function configurarModoLogin(modo) {
-      modoLogin = modo;
-      $("password").value = "";
-      $("loginMessage").textContent = "";
-
-      if (modo === "admin") {
-        $("passwordLabel").textContent = "Clave de administrador";
-        $("password").placeholder = "Tu clave privada";
-        $("loginButton").textContent = "Entrar a tomar fotos";
-        $("loginSubtitle").textContent = "Acceso privado para tomar y publicar fotos.";
-        $("switchMode").textContent = "Volver al acceso familiar";
-      } else {
-        $("passwordLabel").textContent = "Clave familiar";
-        $("password").placeholder = "Escribe tu clave";
-        $("loginButton").textContent = "Entrar a ver las fotos";
-        $("loginSubtitle").textContent =
-          "Este espacio es solamente para compartir nuestros recuerdos en familia.";
-        $("switchMode").textContent = "Soy el fotógrafo / administrador";
-      }
-    }
-
-    function mostrarLogin(mensaje = "") {
-      sessionActual = null;
-      esAdmin = false;
-      urls.clear();
-
-      if (canal) {
-        db.removeChannel(canal);
-        canal = null;
-      }
-
-      $("appView").classList.add("hidden");
-      $("adminBox").classList.add("hidden");
-      $("lightbox").classList.add("hidden");
-      $("loginView").classList.remove("hidden");
-      $("loginMessage").textContent = mensaje;
-    }
-
-    async function entrarEnApp(session) {
-      const email = (session.user.email || "").toLowerCase();
-
-      if (email !== EMAIL_FAMILIA && email !== EMAIL_ADMIN) {
-        await db.auth.signOut();
-        mostrarLogin("Esta cuenta no tiene permiso para ver esta galería.");
-        return;
-      }
-
-      sessionActual = session;
-      esAdmin = email === EMAIL_ADMIN;
-
-      $("loginView").classList.add("hidden");
-      $("appView").classList.remove("hidden");
-      $("adminBox").classList.toggle("hidden", !esAdmin);
-
-      if (esAdmin) {
-        $("welcomeTitle").textContent = "Modo fotógrafo";
-        $("welcomeText").textContent =
-          "Tus fotos se publicarán para las personas que tengan la clave familiar.";
-      } else {
-        $("welcomeTitle").textContent = "Nuestros momentos juntos";
-        $("welcomeText").textContent = "Las nuevas fotos aparecerán aquí automáticamente.";
-      }
-
-      iniciarRealtime();
-      await cargarFotos(false);
-    }
-
-    $("switchMode").addEventListener("click", () => {
-      configurarModoLogin(modoLogin === "familia" ? "admin" : "familia");
-    });
-
-    $("loginForm").addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      const clave = $("password").value;
-      const email = modoLogin === "admin" ? EMAIL_ADMIN : EMAIL_FAMILIA;
-
-      $("loginButton").disabled = true;
-      $("loginButton").textContent = "Entrando…";
-      $("loginMessage").textContent = "";
-
-      try {
-        const { data, error } = await db.auth.signInWithPassword({
-          email: email,
-          password: clave
-        });
-
-        if (error || !data.session) {
-          throw new Error("Clave incorrecta");
-        }
-
-        $("password").value = "";
-        await entrarEnApp(data.session);
-      } catch (error) {
-        $("loginMessage").textContent =
-          "No se pudo entrar. Comprueba la clave y tu conexión a Internet.";
-      } finally {
-        $("loginButton").disabled = false;
-        configurarTextoBotonLogin();
-      }
-    });
-
-    function configurarTextoBotonLogin() {
-      $("loginButton").textContent =
-        modoLogin === "admin" ? "Entrar a tomar fotos" : "Entrar a ver las fotos";
-    }
-
-    $("logoutButton").addEventListener("click", async () => {
-      await db.auth.signOut();
-      configurarModoLogin("familia");
-      mostrarLogin();
-    });
-
-    $("refreshButton").addEventListener("click", () => {
-      cargarFotos(false);
-    });
-
-    function iniciarRealtime() {
-      if (canal) db.removeChannel(canal);
-
-      canal = db
-        .channel("galeria-navidad-cambios")
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "fotos"
-          },
-          () => {
-            clearTimeout(temporizadorRealtime);
-            temporizadorRealtime = setTimeout(() => cargarFotos(true), 300);
-          }
-        )
-        .subscribe((estado) => {
-          $("liveStatus").textContent =
-            estado === "SUBSCRIBED" ? "En vivo" : "Conectando";
-        });
-    }
-
-    async function cargarFotos(silencioso = true) {
-      if (!sessionActual) return;
-
-      const estaCarga = ++numeroCarga;
-
-      if (!silencioso) {
-        $("photoGrid").innerHTML =
-          '<div class="empty">Cargando nuestros recuerdos…</div>';
-      }
-
-      const { data, error } = await db
-        .from("fotos")
-        .select("id,archivo,nota,created_at")
-        .order("created_at", { ascending: false })
-        .limit(300);
-
-      if (estaCarga !== numeroCarga) return;
-
-      if (error) {
-        $("photoGrid").innerHTML =
-          '<div class="empty"><strong>No se pudo cargar la galería</strong>Comprueba tu conexión y pulsa el botón ↻.</div>';
-        return;
-      }
-
-      const filas = data || [];
-      let firmadas = [];
-
-      if (filas.length) {
-        const rutas = filas.map((fila) => fila.archivo);
-
-        const respuesta = await db.storage
-          .from(BUCKET)
-          .createSignedUrls(rutas, 1800);
-
-        if (estaCarga !== numeroCarga) return;
-
-        if (respuesta.error) {
-          mostrarToast("No pude abrir algunas imágenes. Pulsa Actualizar.");
-        } else {
-          firmadas = respuesta.data || [];
-        }
-      }
-
-      urls.clear();
-      filas.forEach((fila, indice) => {
-        const item = firmadas[indice];
-        const direccion = item && (item.signedUrl || item.signedURL);
-        if (direccion) urls.set(fila.id, direccion);
-      });
-
-      pintarFotos(filas);
-    }
-
-    function pintarFotos(filas) {
-      const grid = $("photoGrid");
-      grid.textContent = "";
-
-      $("photoCount").textContent =
-        filas.length === 1 ? "1 foto" : filas.length + " fotos";
-
-      if (!filas.length) {
-        grid.innerHTML =
-          '<div class="empty"><strong>Todavía no hay fotos</strong>Muy pronto comenzarán a aparecer nuestros recuerdos aquí.</div>';
-        return;
-      }
-
-      filas.forEach((fila) => {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "photo-card";
-
-        const boton = document.createElement("button");
-        boton.type = "button";
-        boton.className = "photo-open";
-        boton.setAttribute("aria-label", "Ver foto completa");
-
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.alt = "Foto de Celebración de Navidad";
-
-        const direccion = urls.get(fila.id);
-        if (direccion) img.src = direccion;
-
-        boton.appendChild(img);
-        boton.addEventListener("click", () => abrirVisor(fila));
-        tarjeta.appendChild(boton);
-
-        const pie = document.createElement("div");
-        pie.className = "photo-footer";
-
-        const fecha = document.createElement("p");
-        fecha.className = "photo-date";
-        fecha.textContent = fechaBonita(fila.created_at);
-        pie.appendChild(fecha);
-
-        if (esAdmin) {
-          const borrar = document.createElement("button");
-          borrar.type = "button";
-          borrar.className = "delete-button";
-          borrar.textContent = "Eliminar";
-          borrar.addEventListener("click", () => borrarFoto(fila));
-          pie.appendChild(borrar);
-        }
-
-        tarjeta.appendChild(pie);
-        grid.appendChild(tarjeta);
-      });
-    }
-
-    function abrirVisor(fila) {
-      const direccion = urls.get(fila.id);
-      if (!direccion) {
-        mostrarToast("La imagen todavía no está disponible. Pulsa Actualizar.");
-        return;
-      }
-
-      $("fullPhoto").src = direccion;
-      $("fullDate").textContent = fechaBonita(fila.created_at);
-      $("lightbox").classList.remove("hidden");
-    }
-
-    function cerrarVisor() {
-      $("lightbox").classList.add("hidden");
-      $("fullPhoto").removeAttribute("src");
-    }
-
-    $("closeLightbox").addEventListener("click", cerrarVisor);
-
-    $("lightbox").addEventListener("click", (event) => {
-      if (event.target === $("lightbox")) cerrarVisor();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") cerrarVisor();
-    });
-
-    function leerImagen(archivo) {
-      return new Promise((resolve, reject) => {
-        const local = URL.createObjectURL(archivo);
-        const imagen = new Image();
-
-        imagen.onload = () => {
-          URL.revokeObjectURL(local);
-          resolve(imagen);
-        };
-
-        imagen.onerror = () => {
-          URL.revokeObjectURL(local);
-          reject(new Error("No se pudo leer esta foto"));
-        };
-
-        imagen.src = local;
-      });
-    }
-
-    async function comprimirFoto(archivo) {
-      const imagen = await leerImagen(archivo);
-      const anchoOriginal = imagen.naturalWidth || imagen.width;
-      const altoOriginal = imagen.naturalHeight || imagen.height;
-
-      const escala = Math.min(
-        1,
-        1600 / Math.max(anchoOriginal, altoOriginal)
-      );
-
-      const ancho = Math.max(1, Math.round(anchoOriginal * escala));
-      const alto = Math.max(1, Math.round(altoOriginal * escala));
-
-      const canvas = document.createElement("canvas");
-      canvas.width = ancho;
-      canvas.height = alto;
-
-      const contexto = canvas.getContext("2d");
-      contexto.fillStyle = "#ffffff";
-      contexto.fillRect(0, 0, ancho, alto);
-      contexto.drawImage(imagen, 0, 0, ancho, alto);
-
-      return new Promise((resolve, reject) => {
-        canvas.toBlob(
-          (resultado) => {
-            if (resultado) resolve(resultado);
-            else reject(new Error("No se pudo preparar la foto"));
-          },
-          "image/jpeg",
-          0.82
-        );
-      });
-    }
-
-    async function recibirFoto(input) {
-      const archivo = input.files && input.files[0];
-
-      if (!archivo || !esAdmin) {
-        input.value = "";
-        return;
-      }
-
-      if (subiendo) {
-        mostrarToast("Espera a que termine de subir la foto anterior.");
-        input.value = "";
-        return;
-      }
-
-      subiendo = true;
-      mostrarToast("Preparando tu foto…");
-
-      let rutaSubida = null;
-
-      try {
-        const imagenComprimida = await comprimirFoto(archivo);
-
-        mostrarToast("Subiendo foto a la galería…");
-
-        const identificador =
-          window.crypto && crypto.randomUUID
-            ? crypto.randomUUID()
-            : String(Math.random()).slice(2);
-
-        rutaSubida =
-          Date.now() + "-" + identificador + ".jpg";
-
-        const subida = await db.storage
-          .from(BUCKET)
-          .upload(rutaSubida, imagenComprimida, {
-            contentType: "image/jpeg",
-            cacheControl: "3600",
-            upsert: false
-          });
-
-        if (subida.error) throw subida.error;
-
-        const registro = await db
-          .from("fotos")
-          .insert({ archivo: rutaSubida });
-
-        if (registro.error) throw registro.error;
-
-        rutaSubida = null;
-        mostrarToast("¡Foto publicada! La familia podrá verla.");
-        await cargarFotos(true);
-      } catch (error) {
-        if (rutaSubida) {
-          await db.storage.from(BUCKET).remove([rutaSubida]);
-        }
-
-        console.error(error);
-        mostrarToast(
-          "No se pudo publicar. Revisa Internet y los permisos de Supabase."
-        );
-      } finally {
-        subiendo = false;
-        input.value = "";
-      }
-    }
-
-    $("cameraInput").addEventListener("change", (event) => {
-      recibirFoto(event.target);
-    });
-
-    $("galleryInput").addEventListener("change", (event) => {
-      recibirFoto(event.target);
-    });
-
-    async function borrarFoto(fila) {
-      if (!esAdmin) return;
-
-      const confirmado = confirm(
-        "¿Quieres eliminar esta foto de la galería para todos?"
-      );
-
-      if (!confirmado) return;
-
-      const eliminado = await db
-        .from("fotos")
-        .delete()
-        .eq("id", fila.id);
-
-      if (eliminado.error) {
-        mostrarToast("No se pudo eliminar el registro de la foto.");
-        return;
-      }
-
-      await db.storage.from(BUCKET).remove([fila.archivo]);
-      mostrarToast("Foto eliminada.");
-      await cargarFotos(true);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && sessionActual) {
-        cargarFotos(true);
-      }
-    });
-
-    // Recuperar sesión cuando alguien vuelve a abrir la página.
-    (async () => {
-      const { data } = await db.auth.getSession();
-      if (data.session) {
-        await entrarEnApp(data.session);
-      }
-    })();
-  </script>
+    t += beats*.27;
+  }
+  musicTimer = setTimeout(playSong, (t-audio.currentTime+1)*1000);
+}
+function startMusic(){
+  if(audio) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  audio = new Ctx(); audio.resume(); playSong();
+  $("music").textContent = "⏸ Pausar música";
+}
+function stopMusic(){
+  clearTimeout(musicTimer);
+  if(audio) audio.close();
+  audio = null;
+  $("music").textContent = "🎵 Música";
+}
+$("music").onclick = () => audio ? stopMusic() : startMusic();
+
+$("mode").onclick = () => {
+  adminMode = !adminMode;
+  $("pass").placeholder = adminMode ? "Clave de administrador" : "Clave familiar";
+  $("mode").textContent = adminMode ? "← Acceso familiar" : "Admin 🔒";
+  $("pass").value = ""; $("error").textContent = "";
+};
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  startMusic();
+  $("enter").disabled = true; $("error").textContent = "";
+  const {data,error} = await db.auth.signInWithPassword(
+    {email: adminMode ? ADMIN : FAMILY, password: $("pass").value});
+  $("enter").disabled = false;
+  if(error){ stopMusic(); $("error").textContent = "No se pudo entrar. Revisa la clave y tu internet."; return; }
+  $("pass").value = "";
+  open(data.session);
+};
+function open(session){
+  logged = true;
+  isAdmin = session.user.email === ADMIN;
+  $("cover").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("admin").classList.toggle("hidden", !isAdmin);
+  $("remove").classList.toggle("hidden", !isAdmin);
+  confetti();
+  if(channel) db.removeChannel(channel);
+  channel = db.channel("navidad")
+    .on("postgres_changes",{event:"*",schema:"public",table:"fotos"}, load)
+    .subscribe();
+  load();
+}
+async function load(){
+  if(!logged) return;
+  const {data,error} = await db.from("fotos").select("*").order("created_at",{ascending:false}).limit(300);
+  if(error) return toast("No se pudo cargar. Pulsa ↻");
+  let links = [];
+  if(data.length){
+    const r = await db.storage.from("galeria").createSignedUrls(data.map(p => p.archivo), 3600);
+    if(r.error) return toast("No se pudieron abrir las fotos. Pulsa ↻");
+    links = r.data;
+  }
+  if(!logged) return;
+  photos = data.map((p,i) => ({...p, url: links[i].signedUrl})).filter(p => p.url);
+  render();
+}
+function render(){
+  $("grid").textContent = "";
+  $("empty").classList.toggle("hidden", photos.length > 0);
+  $("hero").classList.toggle("hidden", !photos.length);
+  if(!photos.length) return;
+  $("heroImg").src = photos[0].url;
+  $("heroImg").onclick = () => show(0);
+  $("heroNote").textContent = photos[0].nota || "Un momento para recordar";
+  photos.forEach((p,i) => {
+    const f = document.createElement("figure"), img = document.createElement("img"),
+          c = document.createElement("figcaption");
+    img.src = p.url; img.loading = "lazy"; img.alt = "Foto familiar";
+    img.onclick = () => show(i);
+    c.textContent = p.nota || "🎄 Navidad 2026";
+    f.append(img,c); $("grid").append(f);
+  });
+}
+function show(i){
+  if(!photos.length) return closeViewer();
+  index = (i + photos.length) % photos.length;
+  $("big").src = photos[index].url;
+  $("caption").textContent = photos[index].nota || "";
+  $("viewer").classList.remove("hidden");
+}
+function stopMovie(){ clearInterval(movie); movie = null; }
+function closeViewer(){ stopMovie(); $("viewer").classList.add("hidden"); }
+$("close").onclick = closeViewer;
+$("prev").onclick = () => { stopMovie(); show(index-1); };
+$("next").onclick = () => { stopMovie(); show(index+1); };
+$("movie").onclick = () => {
+  if(!photos.length) return toast("Todavía no hay fotos");
+  stopMovie(); show(0); startMusic();
+  movie = setInterval(() => show(index+1), 4000);
+};
+$("download").onclick = async () => {
+  try{
+    const r = await fetch(photos[index].url);
+    if(!r.ok) throw 0;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await r.blob());
+    a.download = "navidad-" + photos[index].archivo;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }catch{ toast("No se pudo descargar. Pulsa ↻ e intenta otra vez."); }
+};
+$("remove").onclick = async () => {
+  stopMovie();
+  const p = photos[index];
+  if(!p || !confirm("¿Eliminar esta foto para todos?")) return;
+  const {error} = await db.from("fotos").delete().eq("id",p.id);
+  if(error) return toast("No se pudo eliminar");
+  await db.storage.from("galeria").remove([p.archivo]);
+  closeViewer(); load();
+};
+
+async function compress(file){
+  const url = URL.createObjectURL(file), img = new Image();
+  img.src = url; await img.decode(); URL.revokeObjectURL(url);
+  const k = Math.min(1, 1600/Math.max(img.width,img.height));
+  const c = document.createElement("canvas");
+  c.width = img.width*k; c.height = img.height*k;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return new Promise((ok,no) => c.toBlob(b => b ? ok(b) : no(), "image/jpeg", .82));
+}
+let busy = false;
+document.querySelectorAll(".file").forEach(input => input.onchange = async () => {
+  const file = input.files[0];
+  if(!file || busy) return;
+  busy = true; toast("Subiendo tu foto… 🎁");
+  try{
+    const name = Date.now() + ".jpg", store = db.storage.from("galeria");
+    const up = await store.upload(name, await compress(file), {contentType:"image/jpeg"});
+    if(up.error) throw up.error;
+    const row = await db.from("fotos").insert({archivo:name, nota:$("note").value.trim()});
+    if(row.error){ await store.remove([name]); throw row.error; }
+    $("note").value = ""; toast("¡Foto publicada! 🎉"); confetti(); load();
+  }catch{ toast("No se pudo publicar. Revisa tu internet."); }
+  busy = false; input.value = "";
+});
+
+$("refresh").onclick = load;
+$("logout").onclick = async () => { await db.auth.signOut(); stopMusic(); location.reload(); };
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden) stopMusic(); else load();
+});
+setInterval(load, 1800000);
+db.auth.getSession().then(({data}) => { if(data.session) open(data.session); });
+</script>
 </body>
 </html>
