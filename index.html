@@ -1295,5 +1295,102 @@
       if (data.session) await entrarEnApp(data.session);
     })();
   </script>
+  **¡Sí, se puede!** Y no necesitas reemplazar todo el código, solo **agregar este bloque**.
+
+1. En GitHub, abre `index.html` y pulsa el lápiz ✏️.
+2. Ve al final y busca `</body>`.
+3. Haz clic justo **antes** de `</body>`, presiona **Enter** y pega el bloque.
+4. Pulsa **Commit changes** dos veces, espera unos minutos y recarga con **Ctrl + F5**.
+
+```html
+<style>
+#app{min-height:100vh}
+#app>*:not(.deco){position:relative;z-index:2}
+#hero,#grid{display:none!important}
+#app>p:first-of-type{font:italic 20px/1.6 Georgia,serif;max-width:620px;margin:10px auto;color:#1d5c43}
+.deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#viewer .deco{position:absolute;z-index:-1}
+.snow{color:#78b4e6}
+.tw{position:absolute;color:#f2b824;text-shadow:0 0 10px #ffd966;animation:tw 2s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.4);opacity:.4}to{transform:scale(1.5);opacity:1}}
+.santa{position:absolute;top:6%;left:0;font-size:34px;white-space:nowrap;animation:santa 14s linear infinite}
+@keyframes santa{from{transform:translate(100vw,0)}50%{transform:translate(35vw,35px)}to{transform:translate(-220px,0)}}
+.dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #ffe9a0;animation:tw 1.5s infinite alternate}
+.shoot{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 4s linear infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(-30deg);opacity:1}35%{transform:translate(-300px,173px) rotate(-30deg);opacity:0}100%{opacity:0}}
+#ring{width:min(360px,92vw);aspect-ratio:1;margin:20px auto}
+#spin{position:absolute;inset:0;animation:spin 40s linear infinite}
+#spin button{position:absolute;width:23%;aspect-ratio:1;padding:0;background:none;box-shadow:none;transform:translate(-50%,-50%)}
+#spin img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #f2b824;box-shadow:0 4px 14px #0004;animation:spin 40s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+#center{position:absolute;inset:32%;display:flex;flex-direction:column;justify-content:center;font-size:13px}
+#center b{font-size:48px}
+</style>
+
+<script>
+$("app").querySelector("p").textContent = "Un tiempo de familia, un momento de compartir de nuestra gran familia, hijos, nietos y bisnietos de nuestra mamita Gaudencia. ❤️";
+
+function add(parent, cls, text, styles){
+  const e = document.createElement("span");
+  e.className = cls; e.textContent = text;
+  Object.assign(e.style, styles);
+  parent.appendChild(e);
+}
+const rnd = (max, unit) => Math.random()*max + unit;
+function layer(id){
+  const d = document.createElement("div");
+  d.className = "deco"; $(id).prepend(d); return d;
+}
+
+const party = layer("app");
+for(let i=0;i<30;i++) add(party,"fall snow","❄",{left:rnd(100,"vw"),fontSize:12+rnd(14,"px"),animationDuration:(6+Math.random()*8)+"s",animationDelay:"-"+rnd(12,"s"),animationIterationCount:"infinite"});
+for(let i=0;i<16;i++) add(party,"tw","★",{left:(i%2 ? 2 : 84)+Math.random()*12+"%",top:rnd(95,"%"),fontSize:"22px",animationDelay:"-"+rnd(3,"s")});
+add(party,"santa","🦌🦌🛷🎅🎁",{});
+
+const sky = layer("viewer");
+for(let i=0;i<70;i++) add(sky,"dot","",{left:rnd(100,"%"),top:rnd(100,"%"),animationDelay:"-"+rnd(3,"s")});
+for(let i=0;i<7;i++) add(sky,"shoot","",{left:(30+Math.random()*70)+"%",top:rnd(60,"%"),animationDelay:rnd(4,"s")});
+
+const ring = document.createElement("div");
+ring.id = "ring";
+ring.innerHTML = '<div id="spin"></div><div id="center"><b>🎄</b>Toca una foto</div>';
+$("grid").after(ring);
+
+let start = 0;
+function drawRing(){
+  const spin = $("spin"), n = Math.min(10, photos.length);
+  spin.textContent = "";
+  ring.classList.toggle("hidden", !n);
+  for(let k=0;k<n;k++){
+    const i = (start+k) % photos.length, angle = 2*Math.PI*k/n - Math.PI/2;
+    const b = document.createElement("button"), img = document.createElement("img");
+    img.src = photos[i].url; img.alt = "Foto familiar";
+    b.style.left = 50+38*Math.cos(angle)+"%";
+    b.style.top = 50+38*Math.sin(angle)+"%";
+    b.onclick = () => {
+      stopMovie(); show(i); startMusic();
+      movie = setInterval(() => show(index+1), 4000);
+    };
+    b.append(img); spin.append(b);
+  }
+}
+const oldRender = render;
+render = function(){ oldRender(); drawRing(); };
+
+setInterval(() => {
+  if(photos.length > 10 && $("viewer").classList.contains("hidden")){
+    start = (start+10) % photos.length; drawRing();
+  }
+}, 10000);
+</script>
+```
+
+Así quedarán tus **3 pantallas**:
+
+1. **Entrada:** el regalo con la clave.
+2. **Celebración:** tu frase, las fotos girando en círculo, nieve, Papá Noel y estrellas que crecen y disminuyen.
+3. **Película:** empieza en la foto que toques y recorre todas, con escarcha y luces fugaces.
+
+El círculo muestra hasta 10 fotos a la vez; si hay más, van cambiando cada 10 segundos. Sube varias fotos para ver bien el efecto y envíame una captura.
 </body>
 </html>
